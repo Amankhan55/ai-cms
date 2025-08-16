@@ -1,0 +1,352 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom CSS Variables for Theme Switching */
+:root {
+  --primary-bg: #ffffff;
+  --secondary-bg: #f8fafc;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --border-color: #e2e8f0;
+  --accent-color: #3b82f6;
+  --card-bg: rgba(255, 255, 255, 0.8);
+  --card-border: rgba(255, 255, 255, 0.2);
+  --hover-bg: rgba(59, 130, 246, 0.1);
+  --success-color: #10b981;
+  --warning-color: #f59e0b;
+  --error-color: #ef4444;
+}
+
+.dark {
+  --primary-bg: #0f172a;
+  --secondary-bg: #1e293b;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --border-color: #475569;
+  --accent-color: #60a5fa;
+  --card-bg: rgba(30, 41, 59, 0.8);
+  --card-border: rgba(71, 85, 105, 0.2);
+  --hover-bg: rgba(96, 165, 250, 0.1);
+  --success-color: #34d399;
+  --warning-color: #fbbf24;
+  --error-color: #f87171;
+}
+
+/* Global Styles */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background-color: var(--primary-bg);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Smooth transitions for theme switching */
+.transition-colors {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--secondary-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* Focus styles */
+*:focus {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+/* Button focus styles */
+button:focus,
+a:focus {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+/* Form input focus styles */
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+/* Dark mode specific adjustments */
+.dark {
+  color-scheme: dark;
+}
+
+.dark * {
+  border-color: var(--border-color);
+}
+
+/* Enhanced dark mode card backgrounds */
+.dark .bg-white\/80 {
+  background-color: rgba(30, 41, 59, 0.9);
+}
+
+.dark .bg-white\/95 {
+  background-color: rgba(30, 41, 59, 0.95);
+}
+
+.dark .bg-gray-50 {
+  background-color: rgba(15, 23, 42, 0.5);
+}
+
+.dark .bg-gray-100 {
+  background-color: rgba(15, 23, 42, 0.7);
+}
+
+.dark .bg-gray-200 {
+  background-color: rgba(30, 41, 59, 0.8);
+}
+
+.dark .bg-gray-700\/50 {
+  background-color: rgba(51, 65, 85, 0.5);
+}
+
+.dark .bg-gray-800\/80 {
+  background-color: rgba(30, 41, 59, 0.8);
+}
+
+/* Enhanced dark mode borders */
+.dark .border-gray-200 {
+  border-color: rgba(71, 85, 105, 0.3);
+}
+
+.dark .border-gray-300 {
+  border-color: rgba(71, 85, 105, 0.5);
+}
+
+.dark .border-gray-600 {
+  border-color: rgba(71, 85, 105, 0.7);
+}
+
+.dark .border-gray-700 {
+  border-color: rgba(71, 85, 105, 0.8);
+}
+
+/* Enhanced dark mode text colors */
+.dark .text-gray-400 {
+  color: rgba(203, 213, 225, 0.8);
+}
+
+.dark .text-gray-500 {
+  color: rgba(203, 213, 225, 0.9);
+}
+
+.dark .text-gray-600 {
+  color: rgba(203, 213, 225, 1);
+}
+
+.dark .text-gray-700 {
+  color: rgba(248, 250, 252, 0.9);
+}
+
+.dark .text-gray-800 {
+  color: rgba(248, 250, 252, 1);
+}
+
+.dark .text-gray-900 {
+  color: rgba(248, 250, 252, 1);
+}
+
+/* Enhanced dark mode accent colors */
+.dark .text-blue-400 {
+  color: rgba(96, 165, 250, 0.9);
+}
+
+.dark .text-blue-600 {
+  color: rgba(96, 165, 250, 1);
+}
+
+.dark .text-green-400 {
+  color: rgba(52, 211, 153, 0.9);
+}
+
+.dark .text-green-600 {
+  color: rgba(52, 211, 153, 1);
+}
+
+.dark .text-purple-400 {
+  color: rgba(167, 139, 250, 0.9);
+}
+
+.dark .text-purple-600 {
+  color: rgba(167, 139, 250, 1);
+}
+
+.dark .text-orange-400 {
+  color: rgba(251, 191, 36, 0.9);
+}
+
+.dark .text-orange-600 {
+  color: rgba(251, 191, 36, 1);
+}
+
+.dark .text-red-400 {
+  color: rgba(248, 113, 113, 0.9);
+}
+
+.dark .text-red-600 {
+  color: rgba(248, 113, 113, 1);
+}
+
+/* Enhanced dark mode background colors */
+.dark .bg-blue-50 {
+  background-color: rgba(59, 130, 246, 0.1);
+}
+
+.dark .bg-blue-100 {
+  background-color: rgba(59, 130, 246, 0.2);
+}
+
+.dark .bg-blue-800 {
+  background-color: rgba(30, 64, 175, 0.8);
+}
+
+.dark .bg-blue-900\/20 {
+  background-color: rgba(30, 64, 175, 0.2);
+}
+
+.dark .bg-green-50 {
+  background-color: rgba(16, 185, 129, 0.1);
+}
+
+.dark .bg-green-100 {
+  background-color: rgba(16, 185, 129, 0.2);
+}
+
+.dark .bg-green-800 {
+  background-color: rgba(6, 95, 70, 0.8);
+}
+
+.dark .bg-green-900\/20 {
+  background-color: rgba(6, 95, 70, 0.2);
+}
+
+.dark .bg-purple-50 {
+  background-color: rgba(139, 92, 246, 0.1);
+}
+
+.dark .bg-purple-100 {
+  background-color: rgba(139, 92, 246, 0.2);
+}
+
+.dark .bg-purple-800 {
+  background-color: rgba(88, 28, 135, 0.8);
+}
+
+.dark .bg-purple-900\/20 {
+  background-color: rgba(88, 28, 135, 0.2);
+}
+
+.dark .bg-orange-50 {
+  background-color: rgba(245, 158, 11, 0.1);
+}
+
+.dark .bg-orange-100 {
+  background-color: rgba(245, 158, 11, 0.2);
+}
+
+.dark .bg-orange-800 {
+  background-color: rgba(194, 65, 12, 0.8);
+}
+
+.dark .bg-orange-900\/20 {
+  background-color: rgba(194, 65, 12, 0.2);
+}
+
+.dark .bg-red-50 {
+  background-color: rgba(239, 68, 68, 0.1);
+}
+
+.dark .bg-red-100 {
+  background-color: rgba(239, 68, 68, 0.2);
+}
+
+.dark .bg-red-800 {
+  background-color: rgba(153, 27, 27, 0.8);
+}
+
+.dark .bg-red-900\/20 {
+  background-color: rgba(153, 27, 27, 0.2);
+}
+
+/* Utility classes for theme-aware backgrounds */
+.bg-theme-primary {
+  background-color: var(--primary-bg);
+}
+
+.bg-theme-secondary {
+  background-color: var(--secondary-bg);
+}
+
+.text-theme-primary {
+  color: var(--text-primary);
+}
+
+.text-theme-secondary {
+  color: var(--text-secondary);
+}
+
+.border-theme {
+  border-color: var(--border-color);
+}
+
+/* Animation utilities */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Loading spinner */
+.spinner {
+  border: 2px solid var(--border-color);
+  border-top: 2px solid var(--accent-color);
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
